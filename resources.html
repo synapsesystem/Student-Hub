@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resources — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,6 +18,7 @@
 <nav class="mobile-nav" id="mobile-nav">
   <a href="index.html"         onclick="closeMobileNav()">Home</a>
   <a href="study.html"         onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html"    onclick="closeMobileNav()">CAPS Curriculum</a>
   <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
   <a href="motivation.html"    onclick="closeMobileNav()">Motivation</a>
   <a href="tools.html"         onclick="closeMobileNav()">Tools</a>
@@ -26,6 +32,7 @@
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
       <li><a href="opportunities.html">Opportunities</a></li>
       <li><a href="motivation.html">Motivation</a></li>
       <li><a href="tools.html">Tools</a></li>
@@ -67,7 +74,7 @@
 
       <div class="opp-card" data-type="video">
         <span class="opp-tag">Video Lessons</span>
-        <h3>Mindset Learn</h3>
+        <h3>Mindset Learn <span style="font-size:9px;background:var(--green-dim);border:1px solid var(--green-line);color:var(--green);padding:2px 8px;border-radius:20px;letter-spacing:1px;margin-left:6px;">CAPS</span></h3>
         <p>South African educational videos covering the CAPS curriculum. Perfect for Grades 10–12 across all major subjects.</p>
         <a href="https://www.mindset.co.za" target="_blank" class="btn btn-outline">Visit →</a>
       </div>
@@ -81,7 +88,7 @@
 
       <div class="opp-card" data-type="textbook">
         <span class="opp-tag">Textbook</span>
-        <h3>Siyavula Textbooks</h3>
+        <h3>Siyavula Textbooks <span style="font-size:9px;background:var(--green-dim);border:1px solid var(--green-line);color:var(--green);padding:2px 8px;border-radius:20px;letter-spacing:1px;margin-left:6px;">CAPS</span></h3>
         <p>Free, open-source Maths and Science textbooks for Grades 10–12 aligned to the South African CAPS curriculum.</p>
         <a href="https://www.siyavula.com" target="_blank" class="btn btn-outline">Visit →</a>
       </div>
@@ -95,7 +102,7 @@
 
       <div class="opp-card" data-type="practice">
         <span class="opp-tag">Practice Papers</span>
-        <h3>DBE Past Papers</h3>
+        <h3>DBE Past Papers <span style="font-size:9px;background:var(--green-dim);border:1px solid var(--green-line);color:var(--green);padding:2px 8px;border-radius:20px;letter-spacing:1px;margin-left:6px;">CAPS</span></h3>
         <p>Official Department of Basic Education past exam papers and memos for all Grade 12 subjects. The best exam prep tool.</p>
         <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="btn btn-outline">Visit →</a>
       </div>
@@ -134,7 +141,8 @@
       <a href="opportunities.html">Opportunities</a>
       <a href="tools.html">Tools</a>
       <a href="resources.html">Resources</a>
-      <a href="contact.html">Contact</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
     </div>
     <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
   </div>
