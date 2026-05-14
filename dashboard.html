@@ -16,15 +16,15 @@
 <div id="progress-bar"></div>
 
 <nav class="mobile-nav" id="mobile-nav">
-  <a href="index.html"         onclick="closeMobileNav()">Home</a>
-  <a href="study.html"         onclick="closeMobileNav()">Study</a>
-  <a href="curriculum.html"    onclick="closeMobileNav()">CAPS Curriculum</a>
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
   <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
-  <a href="motivation.html"    onclick="closeMobileNav()">Motivation</a>
-  <a href="tools.html"         onclick="closeMobileNav()">Tools</a>
-  <a href="resources.html"     onclick="closeMobileNav()">Resources</a>
-  <a href="dashboard.html"     onclick="closeMobileNav()">Dashboard</a>
-  <a href="#" onclick="logoutUser();closeMobileNav();" style="color:#ff5050;">Sign Out</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
 </nav>
 
 <header>
@@ -32,18 +32,19 @@
     <div class="nav-logo">Student<span>Hub</span></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
       <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
       <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
       <li><a href="resources.html">Resources</a></li>
-      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
     </ul>
-    <div class="nav-user" id="nav-user">
-      <div class="nav-avatar" id="nav-avatar">?</div>
-      <div class="nav-user-info">
-        <span id="nav-username">Loading...</span>
-        <a href="#" onclick="logoutUser()" class="nav-signout">Sign out</a>
-      </div>
+    <div class="nav-user" id="nav-user" style="display:flex;">
+      <div class="nav-avatar" id="nav-avatar"></div>
+      <span class="nav-username" id="nav-username"></span>
+      <button class="nav-logout" onclick="logoutUser()">Sign out</button>
     </div>
     <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -51,199 +52,134 @@
   </nav>
 </header>
 
-<!-- DASHBOARD HERO -->
-<div class="dashboard-hero">
-  <div class="dashboard-hero-inner">
+<div class="dashboard-wrap">
+
+  <!-- HEADER -->
+  <div class="dash-header reveal">
+    <div class="dash-avatar" id="dash-avatar"></div>
     <div class="dash-greeting">
-      <div class="dash-avatar" id="dash-avatar">?</div>
-      <div>
-        <p class="dash-greeting-label" id="dash-time-greeting">Good morning</p>
-        <h1 class="dash-name" id="dash-name">Student</h1>
-        <p class="dash-meta" id="dash-meta">Grade · School · Province</p>
-      </div>
+      <div class="dash-time-greeting" id="dash-time-greeting">Good morning ☀️</div>
+      <div class="dash-name" id="dash-name">Loading...</div>
+      <div class="dash-meta" id="dash-meta"></div>
     </div>
-    <div class="dash-hero-actions">
-      <a href="profile.html" class="btn btn-outline" style="font-size:13px;padding:10px 20px;">Edit Profile</a>
-      <button class="btn btn-primary" onclick="printReport()" style="font-size:13px;padding:10px 20px;">📄 Download Report</button>
+    <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="profile.html" class="btn btn-ghost" style="font-size:12px;padding:10px 18px;">Edit Profile</a>
+      <button class="btn btn-outline" style="font-size:12px;padding:10px 18px;" onclick="printReport()">📄 Print Report</button>
     </div>
   </div>
+
+  <!-- STAT CARDS -->
+  <div class="dash-stats-grid reveal">
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon">🔥</div>
+      <div class="dash-stat-val" id="ds-streak">0</div>
+      <div class="dash-stat-label">Day Streak</div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon">✅</div>
+      <div class="dash-stat-val" id="ds-tasks">0</div>
+      <div class="dash-stat-label">Tasks Done</div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon">⏱</div>
+      <div class="dash-stat-val" id="ds-sessions">0</div>
+      <div class="dash-stat-label">Study Sessions</div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon">📅</div>
+      <div class="dash-stat-val" id="ds-days">0</div>
+      <div class="dash-stat-label">Days Active</div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon">📊</div>
+      <div class="dash-stat-val" id="ds-avg">—</div>
+      <div class="dash-stat-label">Grade Average</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="dash-grid reveal">
+
+    <!-- TODOS WIDGET -->
+    <div class="dash-widget">
+      <div class="dash-widget-header">
+        <div class="dash-widget-title">📝 Pending Tasks</div>
+        <a href="tools.html" class="dash-widget-link">Manage →</a>
+      </div>
+      <div class="dash-widget-content" id="dash-todos-content">
+        <div style="padding:32px 24px;text-align:center;color:var(--muted);font-size:13px;">
+          No tasks yet. <a href="tools.html" style="color:var(--green);">Add your first task →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEADLINES WIDGET -->
+    <div class="dash-widget">
+      <div class="dash-widget-header">
+        <div class="dash-widget-title">⏰ Upcoming Deadlines</div>
+        <a href="opportunities.html" class="dash-widget-link">All →</a>
+      </div>
+      <div class="dash-widget-content" id="dash-deadlines-content">
+        <div style="padding:32px 24px;text-align:center;color:var(--muted);font-size:13px;">Loading...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GRADES WIDGET -->
+  <div class="dash-widget reveal" style="margin-bottom:24px;">
+    <div class="dash-widget-header">
+      <div class="dash-widget-title">📊 Recent Grades</div>
+      <a href="tools.html" class="dash-widget-link">Calculator →</a>
+    </div>
+    <div class="dash-widget-content" id="dash-grades-content">
+      <div style="padding:32px 24px;text-align:center;color:var(--muted);font-size:13px;">
+        No grades saved yet. <a href="tools.html" style="color:var(--green);">Use the grade calculator →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY GRID -->
+  <div class="dash-widget activity-section reveal">
+    <div class="dash-widget-header">
+      <div class="dash-widget-title">📆 Activity — Last 28 Days</div>
+    </div>
+    <div style="padding:24px;">
+      <div id="activity-grid"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:12px;">
+        <span style="font-size:11px;color:var(--muted);">Less</span>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(255,255,255,0.06);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,230,118,0.3);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:rgba(0,230,118,0.6);"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:var(--green);"></div>
+        <span style="font-size:11px;color:var(--muted);">More</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="reveal" style="margin-top:24px;">
+    <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--white);margin-bottom:16px;">Quick Access</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+      <a href="study.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">📖 Study Guide</a>
+      <a href="curriculum.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">📚 CAPS</a>
+      <a href="opportunities.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">🎓 Bursaries</a>
+      <a href="tools.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">🛠️ Tools</a>
+      <a href="resources.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">💡 Resources</a>
+      <a href="motivation.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;">🔥 Motivation</a>
+      <a href="donate.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;color:var(--green);">💚 Support</a>
+    </div>
+  </div>
+
 </div>
 
-<!-- STATS ROW -->
-<section class="dash-section">
-  <div class="dash-inner">
-    <div class="dash-stats-row reveal">
-      <div class="dash-stat-card">
-        <div class="dash-stat-icon">🔥</div>
-        <div class="dash-stat-val" id="ds-streak">0</div>
-        <div class="dash-stat-label">Day Streak</div>
-      </div>
-      <div class="dash-stat-card">
-        <div class="dash-stat-icon">✅</div>
-        <div class="dash-stat-val" id="ds-tasks">0</div>
-        <div class="dash-stat-label">Tasks Done</div>
-      </div>
-      <div class="dash-stat-card">
-        <div class="dash-stat-icon">⏱</div>
-        <div class="dash-stat-val" id="ds-sessions">0</div>
-        <div class="dash-stat-label">Study Sessions</div>
-      </div>
-      <div class="dash-stat-card">
-        <div class="dash-stat-icon">📊</div>
-        <div class="dash-stat-val" id="ds-avg">—</div>
-        <div class="dash-stat-label">Grade Average</div>
-      </div>
-      <div class="dash-stat-card">
-        <div class="dash-stat-icon">📅</div>
-        <div class="dash-stat-val" id="ds-days">0</div>
-        <div class="dash-stat-label">Days Active</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MAIN CONTENT -->
-<section class="dash-section" style="padding-top:0;">
-  <div class="dash-inner">
-    <div class="dash-grid reveal">
-
-      <!-- QUICK ACTIONS -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>Quick Actions</h3>
-        </div>
-        <div class="quick-actions">
-          <a href="tools.html" class="quick-action">
-            <span class="qa-icon">📊</span>
-            <span>Grade Calculator</span>
-            <span class="qa-arrow">→</span>
-          </a>
-          <a href="tools.html" class="quick-action">
-            <span class="qa-icon">📅</span>
-            <span>Study Planner</span>
-            <span class="qa-arrow">→</span>
-          </a>
-          <a href="tools.html" class="quick-action">
-            <span class="qa-icon">✅</span>
-            <span>To-Do List</span>
-            <span class="qa-arrow">→</span>
-          </a>
-          <a href="study.html" class="quick-action">
-            <span class="qa-icon">⏱</span>
-            <span>Pomodoro Timer</span>
-            <span class="qa-arrow">→</span>
-          </a>
-          <a href="opportunities.html" class="quick-action">
-            <span class="qa-icon">🎯</span>
-            <span>Find Bursaries</span>
-            <span class="qa-arrow">→</span>
-          </a>
-          <a href="motivation.html" class="quick-action">
-            <span class="qa-icon">🔥</span>
-            <span>Get Motivated</span>
-            <span class="qa-arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- RECENT GRADES -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>My Grades</h3>
-          <a href="tools.html" class="dash-card-link">Add grades →</a>
-        </div>
-        <div id="dash-grades-content">
-          <div class="dash-empty">
-            <div style="font-size:32px;margin-bottom:10px;">📊</div>
-            <p>No grades saved yet.</p>
-            <a href="tools.html" class="btn btn-outline" style="font-size:12px;padding:8px 16px;margin-top:12px;">Open Calculator →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- TODAY'S TASKS -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>Today's Tasks</h3>
-          <a href="tools.html" class="dash-card-link">View all →</a>
-        </div>
-        <div id="dash-todos-content">
-          <div class="dash-empty">
-            <div style="font-size:32px;margin-bottom:10px;">✅</div>
-            <p>No tasks added yet.</p>
-            <a href="tools.html" class="btn btn-outline" style="font-size:12px;padding:8px 16px;margin-top:12px;">Add Tasks →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- JOIN CLASS -->
-      <div class="dash-card" id="join-class-card">
-        <div class="dash-card-header">
-          <h3>Join Your Teacher's Class</h3>
-        </div>
-        <div style="padding:20px 24px;">
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Ask your teacher for their Join Code and enter it below to link your account to their class.</p>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="join-code-input" placeholder="Enter join code (e.g. AB12CD)" maxlength="6"
-              style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;text-transform:uppercase;letter-spacing:2px;">
-            <button class="btn btn-primary" style="padding:11px 18px;font-size:13px;" onclick="joinClass(document.getElementById('join-code-input').value)">Join</button>
-          </div>
-          <div id="join-status" style="font-size:12px;color:var(--green);margin-top:8px;min-height:16px;"></div>
-        </div>
-      </div>
-
-      <!-- UPCOMING DEADLINES -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>Upcoming Deadlines</h3>
-          <a href="opportunities.html" class="dash-card-link">All opportunities →</a>
-        </div>
-        <div id="dash-deadlines-content"></div>
-      </div>
-
-    </div>
-
-    <!-- PROGRESS SECTION -->
-    <div class="dash-progress-section reveal">
-      <div class="dash-card" style="margin-bottom:0;">
-        <div class="dash-card-header">
-          <h3>Weekly Activity</h3>
-          <span style="font-size:12px;color:var(--muted);">Last 7 days</span>
-        </div>
-        <div class="activity-grid" id="activity-grid"></div>
-        <div class="activity-legend">
-          <span style="font-size:12px;color:var(--muted);">Less</span>
-          <div class="legend-boxes">
-            <div class="act-box" style="background:var(--border);"></div>
-            <div class="act-box" style="background:rgba(0,230,118,0.2);"></div>
-            <div class="act-box" style="background:rgba(0,230,118,0.5);"></div>
-            <div class="act-box" style="background:var(--green);"></div>
-          </div>
-          <span style="font-size:12px;color:var(--muted);">More</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PRINTABLE REPORT (hidden) -->
-<div id="print-report" style="display:none;">
-  <div class="report-page">
-    <div class="report-header">
-      <h1>Student Hub — Progress Report</h1>
-      <p id="report-date"></p>
-    </div>
-    <div class="report-student">
-      <h2 id="report-name"></h2>
-      <p id="report-meta"></p>
-    </div>
-    <div class="report-stats" id="report-stats"></div>
-    <div class="report-footer">
-      <p>Generated by Student Hub — studenthub.co.za | Built by Synapse Systems</p>
-      <p>This report can be submitted to your school as evidence of independent study activity.</p>
-    </div>
-  </div>
+<!-- PRINT REPORT -->
+<div class="print-report" id="print-report">
+  <h1 style="font-size:24px;font-weight:800;color:#000;margin-bottom:4px;">Student Hub — Progress Report</h1>
+  <p id="report-date" style="font-size:12px;color:#666;margin-bottom:20px;"></p>
+  <h2 id="report-name" style="font-size:18px;font-weight:700;color:#000;margin-bottom:4px;"></h2>
+  <p id="report-meta" style="font-size:13px;color:#666;margin-bottom:0;"></p>
+  <div id="report-stats"></div>
 </div>
 
 <footer>
@@ -251,12 +187,12 @@
     <div class="footer-logo">Student<span>Hub</span></div>
     <div class="footer-links">
       <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
       <a href="study.html">Study</a>
-      <a href="opportunities.html">Opportunities</a>
       <a href="tools.html">Tools</a>
-      <a href="resources.html">Resources</a>
-      <a href="teacher-portal.html">Teachers</a>
-        <a href="contact.html">Contact</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="contact.html">Contact</a>
+      <a href="donate.html" style="color:var(--green);">💚 Support</a>
     </div>
     <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
   </div>

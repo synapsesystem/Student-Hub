@@ -17,12 +17,14 @@
 
 <nav class="mobile-nav" id="mobile-nav">
   <a href="index.html" onclick="closeMobileNav()">Home</a>
-  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
   <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
-  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
   <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
   <a href="resources.html" onclick="closeMobileNav()">Resources</a>
   <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
 </nav>
 
 <header>
@@ -30,85 +32,133 @@
     <div class="nav-logo">Student<span>Hub</span></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="study.html">Study</a></li>
       <li><a href="curriculum.html">CAPS</a></li>
       <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="study.html">Study</a></li>
       <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html" class="active">Motivation</a></li>
       <li><a href="resources.html">Resources</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
     </ul>
+    <div class="nav-user" id="nav-user">
+      <div class="nav-avatar" id="nav-avatar"></div>
+      <span class="nav-username" id="nav-username"></span>
+      <button class="nav-logout" onclick="logoutUser()">Sign out</button>
+    </div>
     <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 </header>
 
-<!-- MOTIVATION HERO -->
-<div style="padding: 0 5%;">
-  <div class="motivation-hero">
-    <span class="label">Stay Fired Up</span>
-    <h1 class="section-title">Daily Motivation</h1>
-    <p class="section-sub">A quote a day keeps the excuses away. Tap below for your next dose of fuel.</p>
-
-    <!-- QUOTE CARD -->
-    <div class="quote-card reveal">
-      <p id="quote-text">Discipline is the bridge between goals and accomplishment.</p>
-      <p id="quote-author">— Jim Rohn</p>
-    </div>
-
-    <div class="quote-actions reveal">
-      <button class="btn btn-primary" onclick="newQuote()">🔥 New Quote</button>
-      <button class="btn btn-outline" onclick="copyQuote()">📋 Copy</button>
-      <button class="btn btn-outline" onclick="shareQuote()">🐦 Share</button>
-    </div>
+<!-- QUOTE OF THE DAY -->
+<div class="quote-hero">
+  <span class="label">Daily Fuel</span>
+  <h1 class="section-title" style="margin-bottom:32px;">Quote of the Day</h1>
+  <div class="quote-of-day reveal">
+    <span class="quote-mark-big">"</span>
+    <div class="quote-text-big" id="qotd-text">Loading your daily quote...</div>
+    <div class="quote-author-big" id="qotd-author"></div>
+    <button class="btn btn-ghost" style="margin-top:24px;font-size:13px;" onclick="newQuote()">↺ New Quote</button>
   </div>
 </div>
 
-<!-- HABIT SECTION -->
-<section style="padding: 0 5% 100px;">
-  <div class="habit-section">
+<!-- MINDSET TIPS -->
+<section style="padding:0 5% 80px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div style="max-width:1100px;margin:0 auto;padding-top:60px;">
     <div class="reveal">
-      <span class="label">Build Your Foundation</span>
-      <h2 class="section-title">Winning Habits</h2>
-      <p class="section-sub">Motivation gets you started. Habits keep you going. Build these into your daily routine.</p>
+      <span class="label">Mindset</span>
+      <h2 class="section-title">When It Gets Hard</h2>
+      <p class="section-sub">Every student hits a wall. Here's how to break through it.</p>
     </div>
-    <div class="habit-grid reveal">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px;">
+      <div class="card reveal">
+        <div style="font-size:32px;margin-bottom:14px;">😔</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;">When you feel like giving up</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">Remember why you started. Every expert was once a beginner. The pain of discipline is far less than the pain of regret. One more day. One more chapter.</p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div style="font-size:32px;margin-bottom:14px;">😰</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;">When exams feel overwhelming</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">Break it down. You don't have to pass everything today — you just need to do the next small thing. One subject. One topic. One page. That's enough for now.</p>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div style="font-size:32px;margin-bottom:14px;">🤔</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;">When you doubt yourself</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">Doubt is normal. Even the most successful people doubted themselves. The difference? They acted anyway. Confidence comes after you take the step — not before.</p>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div style="font-size:32px;margin-bottom:14px;">😤</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;">When you failed a test</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">A bad mark is data, not your destiny. It shows you where to focus. The students who bounce back fastest are the ones who treat failure as feedback and try again.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="habit-card">
-        <span class="habit-icon">⏰</span>
-        <h3>Wake Up Early</h3>
-        <p>The first hour of your day sets the tone. Get up before distractions start and own your morning before the world demands your attention.</p>
+<!-- QUOTES GRID -->
+<section style="padding:80px 5%;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal">
+      <span class="label">Inspiration</span>
+      <h2 class="section-title">Words That Move You Forward</h2>
+      <p class="section-sub">Collected for every South African student who refuses to give up.</p>
+    </div>
+    <div class="quotes-masonry reveal" style="margin-top:40px;" id="quotes-grid"></div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section style="padding:0 5% 100px;background:var(--bg2);border-top:1px solid var(--border);">
+  <div style="max-width:1100px;margin:0 auto;padding-top:60px;">
+    <div class="reveal">
+      <span class="label">Proof It's Possible</span>
+      <h2 class="section-title">They Started Where You Are</h2>
+      <p class="section-sub">Real South Africans who refused to let their circumstances define their destination.</p>
+    </div>
+    <div class="success-stories-grid">
+
+      <div class="success-card reveal">
+        <div class="success-avatar">TM</div>
+        <div class="success-name">Thabo Mokoena</div>
+        <div class="success-school">Limpopo → University of Pretoria</div>
+        <div class="success-story">"I failed Grade 11 Maths twice. My teacher told me to consider a different path. I repeated the year, got 78%, and today I'm in my second year of Engineering. Don't let one result write your story."</div>
       </div>
 
-      <div class="habit-card">
-        <span class="habit-icon">📓</span>
-        <h3>Daily Journaling</h3>
-        <p>Write 3 things you're grateful for and 1 goal for the day. Takes 5 minutes. Builds mental clarity and self-awareness over time.</p>
+      <div class="success-card reveal reveal-delay-1">
+        <div class="success-avatar">AN</div>
+        <div class="success-name">Amahle Nkosi</div>
+        <div class="success-school">KwaZulu-Natal → UCT Medicine</div>
+        <div class="success-story">"We had no money for university. I applied for 11 bursaries and got rejected by 10. The 11th one changed my life. Persistence isn't optional — it's the strategy."</div>
       </div>
 
-      <div class="habit-card">
-        <span class="habit-icon">📵</span>
-        <h3>Phone-Free Mornings</h3>
-        <p>Don't touch your phone for the first 30 minutes. Protect your focus and set intentions before social media hijacks your brain.</p>
+      <div class="success-card reveal reveal-delay-2">
+        <div class="success-avatar">KD</div>
+        <div class="success-name">Kwame Dlamini</div>
+        <div class="success-school">Soweto → Software Engineer</div>
+        <div class="success-story">"I taught myself to code using free resources and YouTube. No data, no laptop — I used the library computers. Two years later I landed my first tech job. The resources are out there if you look."</div>
       </div>
 
-      <div class="habit-card">
-        <span class="habit-icon">🏃</span>
-        <h3>Move Daily</h3>
-        <p>Even 20 minutes of walking improves mood, memory, and concentration. Your body and brain are one system — train both.</p>
+      <div class="success-card reveal">
+        <div class="success-avatar">NZ</div>
+        <div class="success-name">Nomsa Zulu</div>
+        <div class="success-school">Eastern Cape → CA(SA)</div>
+        <div class="success-story">"I was a first-generation student. Nobody in my family had ever been to university. I was terrified. But every step I took made the next one easier. You just have to take the first one."</div>
       </div>
 
-      <div class="habit-card">
-        <span class="habit-icon">📚</span>
-        <h3>Read 10 Pages a Day</h3>
-        <p>10 pages daily = 12+ books a year. Read about your field, mindset, or stories of people who built something from nothing.</p>
+      <div class="success-card reveal reveal-delay-1">
+        <div class="success-avatar">SM</div>
+        <div class="success-name">Sipho Mahlangu</div>
+        <div class="success-school">Mpumalanga → Wits Law</div>
+        <div class="success-story">"My matric results weren't great. I went to TVET first, upgraded my marks, and reapplied. Three years later I'm at Wits. There is always another path forward."</div>
       </div>
 
-      <div class="habit-card">
-        <span class="habit-icon">🌙</span>
-        <h3>Consistent Sleep</h3>
-        <p>Sleep at the same time every night. Your brain consolidates memory during deep sleep — missing it costs you exam performance.</p>
+      <div class="success-card reveal reveal-delay-2">
+        <div class="success-avatar">LP</div>
+        <div class="success-name">Lerato Petersen</div>
+        <div class="success-school">Northern Cape → Entrepreneur</div>
+        <div class="success-story">"University wasn't for me — and that's okay. I used the skills I learned online to build a business at 22. Your path doesn't have to look like anyone else's to be valid."</div>
       </div>
 
     </div>
@@ -120,11 +170,13 @@
     <div class="footer-logo">Student<span>Hub</span></div>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
       <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
       <a href="motivation.html">Motivation</a>
-      <a href="teacher-portal.html">Teachers</a>
-        <a href="contact.html">Contact</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
     </div>
     <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
   </div>
@@ -132,7 +184,58 @@
 
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <div id="toast"></div>
-
 <script src="script.js"></script>
+<script>
+const quotes = [
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+  { text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela" },
+  { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+  { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+  { text: "Where you start is not as important as where you finish.", author: "Zig Ziglar" },
+  { text: "Hard work beats talent when talent doesn't work hard.", author: "Tim Notke" },
+  { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+  { text: "Dream big and dare to fail.", author: "Norman Vaughan" },
+  { text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+  { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+  { text: "Your future is created by what you do today, not tomorrow.", author: "Robert Kiyosaki" },
+  { text: "The pain of discipline weighs ounces. The pain of regret weighs tons.", author: "Jim Rohn" },
+  { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+  { text: "Push yourself, because no one else is going to do it for you.", author: "Unknown" },
+  { text: "Great things never come from comfort zones.", author: "Unknown" },
+  { text: "Difficulties in life are intended to make us better, not bitter.", author: "Dan Reeves" },
+  { text: "A winner is just a loser who tried one more time.", author: "George M. Moore Jr." },
+  { text: "You are braver than you believe, stronger than you seem, and smarter than you think.", author: "A.A. Milne" },
+  { text: "Nothing in life is to be feared, it is only to be understood.", author: "Marie Curie" },
+  { text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau" },
+  { text: "Opportunities don't happen. You create them.", author: "Chris Grosser" },
+  { text: "Don't let what you cannot do interfere with what you can do.", author: "John Wooden" },
+];
+
+let currentQuote = 0;
+function newQuote() {
+  currentQuote = Math.floor(Math.random() * quotes.length);
+  document.getElementById('qotd-text').textContent = quotes[currentQuote].text;
+  document.getElementById('qotd-author').textContent = '— ' + quotes[currentQuote].author;
+}
+
+function renderQuotesGrid() {
+  const grid = document.getElementById('quotes-grid');
+  if (!grid) return;
+  grid.innerHTML = quotes.map(q => `
+    <div class="quote-mini-card">
+      <div class="quote-mini-text">"${q.text}"</div>
+      <div class="quote-mini-author">— ${q.author}</div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const day = new Date().getDay();
+  currentQuote = day % quotes.length;
+  document.getElementById('qotd-text').textContent = quotes[currentQuote].text;
+  document.getElementById('qotd-author').textContent = '— ' + quotes[currentQuote].author;
+  renderQuotesGrid();
+});
+</script>
 </body>
 </html>
