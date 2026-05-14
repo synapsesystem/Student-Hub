@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Hub — Upgrade Your Student Life</title>
-  <meta name="description" content="Study smarter, find opportunities, and build the discipline to win.">
+  <title>Student Hub — Learn. Grow. Succeed.</title>
+  <meta name="description" content="Student Hub is a free educational platform for South African students — study tools, CAPS curriculum, bursaries, and more.">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#00e676">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,31 +16,37 @@
 
 <div id="progress-bar"></div>
 
-<!-- MOBILE NAV -->
 <nav class="mobile-nav" id="mobile-nav">
   <a href="index.html" onclick="closeMobileNav()">Home</a>
-  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
   <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
-  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
   <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
   <a href="resources.html" onclick="closeMobileNav()">Resources</a>
   <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
 </nav>
 
-<!-- HEADER -->
 <header>
   <nav>
     <div class="nav-logo">Student<span>Hub</span></div>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="study.html">Study</a></li>
+      <li><a href="index.html" class="active">Home</a></li>
       <li><a href="curriculum.html">CAPS</a></li>
       <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="study.html">Study</a></li>
       <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
       <li><a href="resources.html">Resources</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
     </ul>
+    <div class="nav-user" id="nav-user">
+      <div class="nav-avatar" id="nav-avatar"></div>
+      <span class="nav-username" id="nav-username"></span>
+      <button class="nav-logout" onclick="logoutUser()">Sign out</button>
+    </div>
     <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -49,123 +55,168 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-badge"><div class="badge-dot"></div>Built for South African Students</div>
-  <h2>Upgrade Your<br><em>Student Life.</em></h2>
-  <p>Study smarter. Find opportunities. Build discipline. Everything you need to win — in one place.</p>
-  <div class="hero-btns">
-    <button class="btn btn-primary" onclick="scrollToSection()">Explore Hub</button>
-    <a href="study.html" class="btn btn-outline">Start Studying</a>
-  </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
 
-<!-- STREAK BANNER -->
-<div style="padding: 32px 5% 0;">
-  <div class="streak-banner reveal" id="streak-banner">
-    <div class="streak-flame">🔥</div>
-    <div>
-      <div class="streak-num" id="streak-count">0</div>
-      <div class="streak-label">Day Streak</div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Free for every South African student
     </div>
-    <div class="streak-msg" id="streak-msg">Visit daily to build your streak!</div>
-    <a href="tools.html" class="btn btn-outline" style="margin-left:auto;font-size:12px;padding:8px 18px;">Open Tools →</a>
-  </div>
-</div>
 
-<!-- STATS -->
-<section class="stats-section">
-  <div class="stats-grid reveal">
-    <div class="stat">
-      <div class="stat-num">50+</div>
-      <div class="stat-label">Study Tips</div>
+    <h1 class="hero-title">
+      Learn Smarter.<br>
+      Reach <span class="green">Further.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Student Hub gives you the tools, resources, and knowledge you need to pass, grow, and build your future — completely free.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="login.html" class="btn btn-primary">Get Started Free →</a>
+      <a href="study.html" class="btn btn-outline">Explore Study Tools</a>
     </div>
-    <div class="stat">
-      <div class="stat-num">30+</div>
-      <div class="stat-label">Bursaries Listed</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">100+</div>
-      <div class="stat-label">Quotes</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">Free</div>
-      <div class="stat-label">Always</div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">12+</div>
+        <div class="hero-stat-label">Study tools</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">100%</div>
+        <div class="hero-stat-label">Free forever</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">CAPS</div>
+        <div class="hero-stat-label">Aligned curriculum</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">🇿🇦</div>
+        <div class="hero-stat-label">Built in SA</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FEATURES -->
-<section class="features-section" id="features">
-  <div class="features-inner">
+<section class="features-section" style="background:var(--bg2);border-top:1px solid var(--border);">
+  <div style="max-width:1200px;margin:0 auto;text-align:center;">
     <div class="reveal">
-      <span class="label">What's Inside</span>
-      <h2 class="section-title">Everything You Need</h2>
-      <p class="section-sub">Four powerful tools to help you study, grow, and succeed.</p>
+      <span class="label">Everything You Need</span>
+      <h2 class="section-title">Built for South African Students</h2>
+      <p class="section-sub">One platform — everything you need to study smarter, apply for opportunities, and reach your goals.</p>
     </div>
-    <div class="features-grid reveal">
-      <a href="study.html" class="feature-card">
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
         <span class="feature-icon">📚</span>
-        <h3>Study Smart</h3>
-        <p>Pomodoro timer, study techniques, note-taking strategies, and focus tips that actually work.</p>
-        <span class="feature-link">Explore →</span>
-      </a>
-      <a href="opportunities.html" class="feature-card">
-        <span class="feature-icon">🎯</span>
-        <h3>Opportunities</h3>
-        <p>Bursaries, university programmes, learnerships, and student competitions — all in one place.</p>
-        <span class="feature-link">Explore →</span>
-      </a>
-      <a href="motivation.html" class="feature-card">
+        <div class="feature-title">CAPS Curriculum</div>
+        <div class="feature-desc">Full Grade 10–12 curriculum breakdown aligned to the South African CAPS framework — every subject covered.</div>
+        <a href="curriculum.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">Explore CAPS →</a>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <span class="feature-icon">🛠️</span>
+        <div class="feature-title">Study Tools</div>
+        <div class="feature-desc">Pomodoro timer, grade calculator, to-do list, deadline tracker — everything to stay organised and focused.</div>
+        <a href="tools.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">Open Tools →</a>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <span class="feature-icon">🎓</span>
+        <div class="feature-title">Opportunities</div>
+        <div class="feature-desc">Bursaries, universities, learnerships, and internships — with application requirements and deadlines.</div>
+        <a href="opportunities.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">Find Opportunities →</a>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">📖</span>
+        <div class="feature-title">Study Guide</div>
+        <div class="feature-desc">Proven study techniques, a sample timetable, and a complete exam preparation guide for matric students.</div>
+        <a href="study.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">Start Studying →</a>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <span class="feature-icon">💡</span>
+        <div class="feature-title">Free Resources</div>
+        <div class="feature-desc">Past papers, study materials, learning platforms, and educational videos — all free and curated for SA students.</div>
+        <a href="resources.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">View Resources →</a>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
         <span class="feature-icon">🔥</span>
-        <h3>Motivation</h3>
-        <p>Daily quotes, habit-building tips, and mindset tools to keep you disciplined and focused.</p>
-        <span class="feature-link">Explore →</span>
-      </a>
-      <a href="curriculum.html" class="feature-card">
-        <span class="feature-icon">🇿🇦</span>
-        <h3>CAPS Curriculum</h3>
-        <p>Every resource mapped to the SA CAPS framework. Grade 8–12 topics, exam tips, and DBE past papers.</p>
-        <span class="feature-link">Explore →</span>
-      </a>
-      <a href="tools.html" class="feature-card">
-        <span class="feature-icon">🛠</span>
-        <h3>Student Tools</h3>
-        <p>Grade calculator, study planner, and to-do list — all saving automatically to your device.</p>
-        <span class="feature-link">Explore →</span>
-      </a>
+        <div class="feature-title">Motivation Hub</div>
+        <div class="feature-desc">Inspirational quotes, success stories, and mindset content to keep you going when it gets tough.</div>
+        <a href="motivation.html" class="btn btn-ghost" style="margin-top:20px;font-size:12px;padding:10px 20px;">Get Inspired →</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- QUOTE BANNER -->
-<section class="quote-banner reveal">
-  <blockquote>"Your future is created by what you do <em>today</em>, not tomorrow."</blockquote>
-  <p class="quote-author">— Student Hub</p>
+<!-- HOW IT WORKS -->
+<section style="padding:80px 5%;">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <div class="reveal">
+      <span class="label">How It Works</span>
+      <h2 class="section-title">Simple. Free. Powerful.</h2>
+      <p class="section-sub">Get started in seconds — no fees, no catch.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-top:48px;">
+      <div class="reveal" style="text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green-line);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;">1️⃣</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;">Create a Free Account</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Sign up in under a minute. No payment required — ever.</div>
+      </div>
+      <div class="reveal reveal-delay-1" style="text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green-line);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;">2️⃣</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;">Access All Tools</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Unlock your dashboard, study tools, curriculum, and opportunities instantly.</div>
+      </div>
+      <div class="reveal reveal-delay-2" style="text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green-line);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;">3️⃣</div>
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;">Build Your Future</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Track your progress, hit your goals, and open doors to opportunities.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <span class="label">Start Today</span>
+    <h2 class="section-title" style="margin-bottom:16px;">Your Future Starts Now</h2>
+    <p class="section-sub" style="margin-bottom:32px;">Join thousands of South African students using Student Hub to study smarter and reach further.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="login.html" class="btn btn-primary">Create Free Account →</a>
+      <a href="donate.html" class="btn btn-outline">💚 Support the Mission</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Student<span>Hub</span></div>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
       <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
       <a href="motivation.html">Motivation</a>
-      <a href="teacher-portal.html">Teachers</a>
-        <a href="contact.html">Contact</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+      <a href="donate.html" style="color:var(--green);">💚 Support</a>
     </div>
-    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems &nbsp;·&nbsp; CAPS Aligned 🇿🇦</div>
   </div>
 </footer>
 
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <div id="toast"></div>
-
 <script src="script.js"></script>
 </body>
 </html>

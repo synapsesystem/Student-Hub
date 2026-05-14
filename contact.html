@@ -17,12 +17,14 @@
 
 <nav class="mobile-nav" id="mobile-nav">
   <a href="index.html" onclick="closeMobileNav()">Home</a>
-  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
   <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
-  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
   <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
   <a href="resources.html" onclick="closeMobileNav()">Resources</a>
   <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
 </nav>
 
 <header>
@@ -30,13 +32,14 @@
     <div class="nav-logo">Student<span>Hub</span></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="study.html">Study</a></li>
       <li><a href="curriculum.html">CAPS</a></li>
       <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="study.html">Study</a></li>
       <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
       <li><a href="resources.html">Resources</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
     </ul>
     <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -44,61 +47,70 @@
   </nav>
 </header>
 
+<!-- PAGE HERO -->
 <div class="page-hero">
   <span class="label">Reach Out</span>
   <h1 class="section-title">Contact Us</h1>
-  <p class="section-sub">Have a suggestion, question, or want to partner with Student Hub? We'd love to hear from you.</p>
+  <p class="section-sub">Have a question, suggestion, or want to partner with Student Hub? We'd love to hear from you.</p>
 </div>
 
 <section style="padding: 0 5% 100px;">
   <div class="contact-grid reveal">
 
-    <!-- CONTACT INFO BOX -->
+    <!-- CONTACT INFO -->
     <div class="contact-info-box">
       <div class="contact-info-header">
         <span class="label">Get In Touch</span>
         <h3>Let's Connect</h3>
-        <p>We're a small team building tools for South African students. Every message gets read — we respond within 24 hours.</p>
+        <p>We're a small team building free tools for South African students. Every message gets read — we respond within 24 hours.</p>
       </div>
 
       <div class="contact-details-list">
         <div class="contact-detail">
           <div class="contact-icon">📧</div>
           <div>
-            <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Email</div>
-            <span>studenthub@synapsesystems.co.za</span>
+            <div class="contact-detail-label">Email</div>
+            <a href="mailto:studenthub@synapsesystems.co.za" style="color:var(--text);">studenthub@synapsesystems.co.za</a>
           </div>
         </div>
+
         <div class="contact-detail">
           <div class="contact-icon">💬</div>
           <div>
-            <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">WhatsApp</div>
-            <span>+27 67 772 3822</span>
+            <div class="contact-detail-label">WhatsApp</div>
+            <a href="https://wa.me/27677723822" target="_blank" style="color:var(--text);">+27 67 772 3822</a>
           </div>
         </div>
+
         <div class="contact-detail">
           <div class="contact-icon">🌍</div>
           <div>
-            <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Location</div>
+            <div class="contact-detail-label">Location</div>
             <span>South Africa · Available Online</span>
           </div>
         </div>
+
         <div class="contact-detail">
           <div class="contact-icon">⏰</div>
           <div>
-            <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Hours</div>
+            <div class="contact-detail-label">Hours</div>
             <span>Mon–Fri, 8am – 6pm SAST</span>
           </div>
         </div>
       </div>
 
-      <div class="contact-built-by">
+      <!-- WHATSAPP CTA -->
+      <a href="https://wa.me/27677723822?text=Hi%20Student%20Hub!%20I%20have%20a%20question." target="_blank" class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center;">
+        💬 Chat on WhatsApp
+      </a>
+
+      <div class="contact-built-by" style="margin-top:24px;">
         <strong>Built by Synapse Systems</strong>
         <p>Student Hub is a free platform built to help South African students access study tools, opportunities, and motivation — all in one place.</p>
       </div>
     </div>
 
-    <!-- CONTACT FORM BOX -->
+    <!-- CONTACT FORM -->
     <div class="contact-form-wrap">
       <div class="form-header">
         <span class="label">Send a Message</span>
@@ -123,8 +135,10 @@
             <option value="" disabled selected>What's this about?</option>
             <option>General Question</option>
             <option>Suggest an Opportunity</option>
+            <option>Suggest a Resource</option>
             <option>Report a Bug</option>
-            <option>Partnership</option>
+            <option>Partnership / Sponsorship</option>
+            <option>Schools Outreach</option>
             <option>Other</option>
           </select>
         </div>
@@ -141,16 +155,19 @@
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Student<span>Hub</span></div>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
       <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
       <a href="motivation.html">Motivation</a>
-      <a href="teacher-portal.html">Teachers</a>
-        <a href="contact.html">Contact</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
     </div>
     <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
   </div>
@@ -158,7 +175,6 @@
 
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <div id="toast"></div>
-
 <script src="script.js"></script>
 </body>
 </html>
